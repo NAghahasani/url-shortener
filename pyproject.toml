@@ -13,7 +13,8 @@ dependencies = [
     "sqlalchemy (>=2.0.45,<3.0.0)",
     "alembic (>=1.17.2,<2.0.0)",
     "psycopg2-binary (>=2.9.11,<3.0.0)",
-    "python-dotenv (>=1.2.1,<2.0.0)"
+    "python-dotenv (>=1.2.1,<2.0.0)",
+    "schedule (>=1.2.2,<2.0.0)"
 ]
 
 
