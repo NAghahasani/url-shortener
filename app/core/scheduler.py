@@ -47,7 +47,7 @@ def schedule_cleanup_task():
     Sets up the schedule and runs the loop in a separate thread.
     """
     # Set the schedule (e.g., run every 5 minutes)
-    schedule.every(10).minutes.do(execute_cleanup)
+    schedule.every(5).minutes.do(execute_cleanup)
 
     while True:
         schedule.run_pending()

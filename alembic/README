@@ -1,13 +1,8 @@
-# URL Shortener Project - Midterm Final Checklist
-
-This README **must remain in your repository** and **must be fully completed** before submitting the midterm.
+# URL Shortener Project
 
 ## 1. API Test Coverage Table
 
-Fill in the second column with the **name of the student** who implemented and tested each API.
-Since this is an individual submission, your name covers all sections.
-
-| API Endpoint / Feature | Implemented & Tested By (Student Name) |
+| API Endpoint / Feature | Implemented & Tested By (ٔNarjesAghahasani) |
 |---|---|
 | 1. Create Short Link **POST /urls** | **[Narjes Aghahasani]** |
 | 2. Redirect to Original URL **GET /u/{code}** | **[Narjes Aghahasani]** |
@@ -15,8 +10,6 @@ Since this is an individual submission, your name covers all sections.
 | 4. Delete Short Link **DELETE /urls/{code}** | **[Narjes Aghahasani]** |
 
 ## 2. Code Generation Method (Section 6.4)
-
-Check the method you used to generate the short code:
 
 - [x] **1. Random Generation**
 - [ ] **2. ID → Base62 Conversion**
@@ -29,8 +22,6 @@ The **Random Generation** method was chosen for simplicity and reliability in a 
 
 **[x] TTL Feature Implemented**
 
-**If checked, fill in the following information:**
-
 **ENV variable or config key used:**
 `LINK_TTL_SECONDS=86400` (Default value, configurable in `.env` file)
 
@@ -41,8 +32,8 @@ Expiration check is performed in: **`app/services/url.py`** (`get_original_url` 
 A separate command is implemented to perform the cleanup asynchronously. This command deletes records where `created_at + TTL < now()`:
 
 * **Full file path of the command:** **`commands/cleanup.py`**
-* **Command name / execution method:** The cleanup command is run manually using the CLI command: **`poetry run python commands/cleanup.py`**
-* **Scheduler details:** This command is designed to be executed by an external scheduler (e.g., Cron, systemd timer) at regular intervals (e.g., hourly) to ensure physical deletion of expired links.
+* **Command name / execution method:** The cleanup logic is executed automatically by a dedicated background scheduler thread.
+* **Scheduler details:** The cleanup task is scheduled to run every **5 minutes** using the Python `schedule` library, which starts automatically with the FastAPI application (`app/core/scheduler.py`). This ensures continuous physical deletion of expired links without manual intervention.
 
 ## 4. Postman Collection (Required)
 
@@ -57,9 +48,3 @@ The main screenshots are in **`/postman`**. **TTL-related screenshots are locate
 **Naming Example (Based on Project Naming Convention):**
 - `post-urls-201-success.png`
 - `post-urls-400-invalid-url.png`
-- `get-u-code-302-redirect.png`
-- `get-u-code-404-not-found.png`
-- `get-urls-200-success.png`
-- `delete-urls-code-200-success.png`
-- `delete-urls-code-404-not-found.png`
-- **Bonus TTL Screenshot:** `TTL/ttl-02-after-expiration-404.png`
