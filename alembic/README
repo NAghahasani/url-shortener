@@ -1,1 +1,64 @@
-Generic single-database configuration.
+# URL Shortener Project - Midterm Final Checklist
+
+This README **must remain in your repository** and **must be fully completed** before submitting the midterm.
+
+## 1. API Test Coverage Table
+
+Fill in the second column with the **name of the student** who implemented and tested each API.
+Since this is an individual submission, your name covers all sections.
+
+| API Endpoint / Feature | Implemented & Tested By (Student Name) |
+|---|---|
+| 1. Create Short Link **POST /urls** | [ٔNarjes Aghahasani] |
+| 2. Redirect to Original URL **GET /u/{code}** | [ٔNarjes Aghahasani] |
+| 3. Get All Shortened Links **GET /urls** | [ٔNarjes Aghahasani] |
+| 4. Delete Short Link **DELETE /urls/{code}** | [ٔNarjes Aghahasani] |
+
+## 2. Code Generation Method (Section 6.4)
+
+Check the method you used to generate the short code:
+
+- [x] **1. Random Generation**
+- [ ] **2. ID → Base62 Conversion**
+- [ ] **3. Hash-based Generation**
+
+**Explanation:**
+The **Random Generation** method was chosen for simplicity and reliability in a midterm project. We generate a 6-character short code using the Base62 alphabet (`a-z`, `A-Z`, `0-9`). Uniqueness is strictly enforced using a `UNIQUE INDEX` on the `short_code` column in the PostgreSQL database, and a retry mechanism is implemented in the `UrlService` to handle potential collisions.
+
+## 3. Bonus User Story: TTL (Expiration Time) for Shortened Links
+
+**[x] TTL Feature Implemented**
+
+**If checked, fill in the following information:**
+
+**ENV variable or config key used:**
+`LINK_TTL_SECONDS=86400` (Default value, configurable in `.env` file)
+
+**Location of TTL Logic (File + Function):**
+Expiration check is performed in: `app/services/url.py` (`get_original_url` method).
+
+**How TTL cleanup is triggered:**
+A separate command is implemented to perform the cleanup asynchronously. This command deletes records where `created_at + TTL < now()`:
+
+* **Full file path of the command:** `commands/cleanup.py`
+* **Command name / execution method:** `poetry run python commands/cleanup.py`
+* **Scheduler details:** This command is designed to be executed by an external scheduler (e.g., Cron, systemd timer) at regular intervals (e.g., hourly).
+
+## 4. Postman Collection (Required)
+
+A **Postman Collection** has been created and includes all four API routes.
+
+### Screenshots (included in GitHub)
+For each route, two screenshots have been added: Successful response (2xx/3xx) and Error-handled response (4xx).
+
+**Screenshots are located in:**
+`/postman`
+
+**Naming Example:**
+- `post-urls-201-success.png`
+- `post-urls-400-invalid-url.png`
+- `get-u-code-302-redirect.png`
+- `get-u-code-404-not-found.png`
+- `get-urls-200-success.png`
+- `delete-urls-code-200-success.png`
+- `delete-urls-code-404-not-found.png`
