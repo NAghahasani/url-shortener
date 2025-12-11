@@ -1,10 +1,13 @@
+# main.py (Final version with Scheduler setup)
+
 from fastapi import FastAPI, Request, status
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 import uvicorn
 import logging
 from app.routers import urls
-from app.schemas.url import APIResponse  # Import our custom response model
+from app.schemas.url import APIResponse
+from app.core.scheduler import start_scheduler_thread # Import the scheduler startup function
 
 # Basic logging setup
 logging.basicConfig(level=logging.INFO)
@@ -36,6 +39,15 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
             message=error_message
         ).model_dump()
     )
+
+
+# --- Startup Event: Start the Scheduler ---
+@app.on_event("startup")
+async def startup_event():
+    """
+    Starts the background thread for the URL cleanup scheduler.
+    """
+    start_scheduler_thread()
 
 
 # Include the main router
