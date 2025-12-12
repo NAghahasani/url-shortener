@@ -9,7 +9,7 @@
 | 3. Get All Shortened Links **GET /urls** | **[Narjes Aghahasani]** |
 | 4. Delete Short Link **DELETE /urls/{code}** | **[Narjes Aghahasani]** |
 
-## 2. Code Generation Method (Section 6.4)
+## 2. Code Generation Method
 
 - [x] **1. Random Generation**
 - [ ] **2. ID → Base62 Conversion**
@@ -29,11 +29,12 @@ The **Random Generation** method was chosen for simplicity and reliability in a 
 Expiration check is performed in: **`app/services/url.py`** (`get_original_url` method) and is triggered via the **`get_redirect`** endpoint in **`app/routers/urls.py`**.
 
 **How TTL cleanup is triggered:**
-A separate command is implemented to perform the cleanup asynchronously. This command deletes records where `created_at + TTL < now()`:
+The physical cleanup of expired records (where `created_at + TTL < now()`) is handled by a background scheduled task.
 
-* **Full file path of the command:** **`commands/cleanup.py`**
-* **Command name / execution method:** The cleanup logic is executed automatically by a dedicated background scheduler thread.
-* **Scheduler details:** The cleanup task is scheduled to run every **5 minutes** using the Python `schedule` library, which starts automatically with the FastAPI application (`app/core/scheduler.py`). This ensures continuous physical deletion of expired links without manual intervention.
+* **Implementation Model:** **Integrated Scheduler using Python Threading.**
+    * This approach allows the cleanup task to run concurrently with the main FastAPI server process.
+* **Scheduler Details:** The cleanup logic, originally defined in **`commands/cleanup.py`**, is imported and scheduled to run every **5 minutes** (set in `app/core/scheduler.py`). The scheduler thread is initiated during the FastAPI startup event.
+* **Benefit:** Ensures that the cleanup task is always running and automatically starts with the main application, satisfying the requirement for **automated and scheduled functionality**.
 
 ## 4. Postman Collection (Required)
 
